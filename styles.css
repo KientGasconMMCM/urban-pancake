@@ -1,0 +1,361 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+html, body {
+    height: 100%;
+}
+
+:root {
+    --hero-image: url('https://i.pinimg.com/1200x/a1/30/32/a1303204ebd671afb511ad581c08418c.jpg');
+    --bg-opacity: 0.06;
+    --bg-blur: 8px; 
+}
+
+body {
+    position: relative;
+    z-index: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: var(--hero-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(var(--bg-blur));
+    transform: scale(1.05);
+    pointer-events: none;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(17,17,17,0.18), rgba(17,17,17,0.08));
+    pointer-events: none;
+    z-index: -1;
+}
+
+header {
+    background-color: #5c5755;
+    color: white;
+    padding: 1rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.95rem;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    background-image: linear-gradient(rgba(17,17,17,0.45), rgba(17,17,17,0.25)),
+                      url('https://i.pinimg.com/1200x/a1/30/32/a1303204ebd671afb511ad581c08418c.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 6rem 2rem;
+    text-align: center;
+    min-height: 360px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: white;
+    color: #080808;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+#about {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+#about h2 {
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    font-size: 1.9rem;
+    letter-spacing: 0.6px;
+}
+
+#features h2 {
+    text-align: center;
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    color: #d4d4d4;
+}
+
+.about-card {
+
+    background: #f4f4f4;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(34, 34, 34, 0.06);
+    max-width: 900px;
+    margin: 0.75rem auto 0;
+    text-align: left;
+}
+
+.about-card p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .about-card {
+        padding: 1.25rem 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .about-card p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+#why h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.why-content {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+}
+
+.why-list {
+    list-style: none;
+    padding-left: 0;
+    color: #444;
+}
+
+.why-list li {
+    margin-bottom: 0.9rem;
+    line-height: 1.6;
+}
+
+
+.feature-card ul,
+.info-block .feature-card ul,
+.why-list {
+    list-style: none;
+    padding-left: 1.6rem;
+    margin-top: 0.6rem;
+}
+
+.feature-card ul li,
+.why-list li {
+    position: relative;
+    padding-left: 0.9rem;
+    margin-bottom: 0.6rem;
+}
+
+
+.feature-card ul li::before,
+.why-list li::before {
+    content: "•";
+    position: absolute;
+    left: -1.6rem;
+    color: #667eea;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.why-list li::before {
+    content: "✔";
+    color: #2c3e50;
+    left: -1.6rem;
+}
+.info-block .feature-card {
+    text-align: left;
+}
+
+.info-block .feature-card p {
+    text-align: left;
+}
+
+.info-block .feature-card ul {
+    padding-left: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.info-block .feature-card ul li {
+    padding-left: 0.35rem;
+}
+
+.info-block .feature-card ul li::before {
+    content: "•";
+    position: absolute;
+    left: -1.2rem;
+    color: #667eea;
+    font-weight: 700;
+}
+
+.feature-card p + ul,
+.info-block .feature-card p + ul,
+.why-content p + ul {
+    margin-top: 0.8rem;
+}
+
+.why-card {
+    background: #f4f4f4;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(34, 34, 34, 0.06);
+    max-width: 920px;
+    margin: 0 auto 2rem;
+}
+
+@media (max-width: 600px) {
+    .why-card {
+        padding: 1rem;
+        margin: 0.5rem auto 1.5rem;
+    }
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.feature-card h3 {
+    margin-bottom: 0.5rem;
+    color: #667eea;
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.info-title {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 800px) {
+    .info-title {
+        font-size: 1rem;
+    }
+}
+
+.info-actions {
+    text-align: center;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2c3e50;
+    border: 2px solid #2c3e50;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn {
+    cursor: pointer;
+}
+
+.btn:focus,
+.btn-outline:focus {
+    outline: 3px solid rgba(43, 108, 176, 0.18);
+}
+
+.btn-primary {
+    background: #2c3e50;
+    color: #fff;
+    border: 2px solid #2c3e50;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #274043;
+    border-color: #274043;
+}
+
+.btn-outline:hover {
+    background: rgba(44,62,80,0.06);
+}
+
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
